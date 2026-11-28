@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7ff">
-  <meta name="description" content="Monitor remoto de la Plataforma Conversacional 3.5 — métricas verificadas desde AWS RDS.">
+  <meta name="theme-color" content="#1e3440">
+  <meta name="description" content="NEXUS TIC: monitor académico de métricas MySQL, AWS Lambda y WebSockets en tiempo real. TecNM, 2026.">
   <title>NEXUS TIC | Centro de control</title>
   <link rel="stylesheet" href="./css/style.css">
   <script defer src="./js/app.js"></script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./css/nexus-theme.css">
+  <link rel="stylesheet" href="./css/nexus-premium.css">
 </head>
 <body>
   <div class="app-shell">
@@ -19,12 +20,12 @@
       <p class="side-caption">CENTRO DE CONTROL</p>
       <div class="nav-active"><span aria-hidden="true">▦</span> Monitor remoto <span class="nav-dot"></span></div>
       <div class="side-note"><span class="side-note-title">◈ Infraestructura</span><p>Monitor web → API Gateway → AWS Lambda → RDS MySQL.</p></div>
-      <div class="sidebar-footer">Práctica 3.5 · Ingeniería TIC</div>
+      <div class="sidebar-footer"><strong>Milton Juarez Austria</strong><span>Tecnológico Nacional de México · 2026</span></div>
     </aside>
     <div class="main-column">
-      <header class="topbar"><div><span class="eyebrow">CENTRO DE OPERACIONES / TIC</span><h1>Centro de control</h1></div><div class="header-actions"><span class="mode-chip">Datos de AWS</span><button class="refresh-btn" id="refreshBtn" type="button" aria-label="Actualizar datos">↻ <span>Actualizar</span></button></div></header>
+      <header class="topbar"><div><span class="eyebrow">TECNM · INGENIERÍA TIC · 2026</span><h1>Centro de control</h1></div><div class="header-actions"><a class="nexus-cross-link" href="https://miltonja12.github.io/plataforma-conversacional-3-5/" target="_blank" rel="noopener noreferrer">Ir al Chat ↗</a><span class="mode-chip">Datos de AWS</span><button class="refresh-btn" id="refreshBtn" type="button" aria-label="Actualizar datos">↻ <span>Actualizar</span></button></div></header>
       <main class="content">
-        <section class="welcome" aria-label="Información del monitor"><div><span class="eyebrow">SEGUIMIENTO DE ACTIVIDAD</span><h2>Resumen de la plataforma</h2><p>Información recuperada desde Amazon RDS mediante API Gateway y Lambda.</p></div><span class="welcome-tag">Práctica 3.5</span></section>
+        <section class="welcome" aria-label="Información del monitor"><div><span class="eyebrow">INTELIGENCIA OPERATIVA · TIEMPO REAL</span><h2>Resumen de la plataforma</h2><p>Actividad y métricas de demostración recuperadas desde Amazon RDS, API Gateway y Lambda.</p></div><span class="welcome-tag">Práctica 3.5</span></section>
         <div class="status-line" role="status" aria-live="polite"><span class="status-dot" id="statusDot"></span><span id="statusText">Consultando datos de AWS…</span><span id="lastUpdated" class="status-time"></span></div>
         <section class="metrics" aria-label="Indicadores clave">
           <article class="metric-card"><div class="metric-top"><span>Conversaciones</span><span class="metric-icon">☰</span></div><div class="metric-value" id="kpiConversations">—</div><p>Registradas en la base de datos</p></article>
@@ -34,7 +35,7 @@
         </section>
         <div class="dashboard-grid">
           <section class="panel chart-panel" aria-labelledby="topicsTitle"><div class="panel-heading"><div><span class="eyebrow">DISTRIBUCIÓN</span><h2 id="topicsTitle">Conversaciones por tema</h2></div><span class="panel-tag">Datos de RDS</span></div><div class="chart-wrap" id="topicsChart" aria-live="polite"><div class="empty-state">Cargando distribución de temas…</div></div></section>
-          <section class="panel side-panel" aria-labelledby="healthTitle"><div class="panel-heading"><div><span class="eyebrow">ESTADO DEL SISTEMA</span><h2 id="healthTitle">Conectividad</h2></div></div><div class="service-row"><span class="service-icon">☁</span><div><strong>API Gateway</strong><small>Consultas HTTP desde el navegador</small></div><span class="service-status" id="apiStatus">Pendiente</span></div><div class="service-row"><span class="service-icon">▤</span><div><strong>Amazon RDS</strong><small>Información devuelta por Lambda</small></div><span class="service-status" id="dbStatus">Pendiente</span></div><div class="service-row"><span class="service-icon">⌁</span><div><strong>WebSockets</strong><small>Integración en próxima etapa</small></div><span class="service-status pending">Pendiente</span></div><div class="info-note">Este monitor consulta datos reales por REST. La transmisión en vivo por WSS se integrará después; no está simulada.</div></section>
+          <section class="panel side-panel" aria-labelledby="healthTitle"><div class="panel-heading"><div><span class="eyebrow">ESTADO DEL SISTEMA</span><h2 id="healthTitle">Conectividad</h2></div></div><div class="service-row"><span class="service-icon">☁</span><div><strong>API Gateway</strong><small>Consultas HTTP desde el navegador</small></div><span class="service-status" id="apiStatus">Pendiente</span></div><div class="service-row"><span class="service-icon">▤</span><div><strong>Amazon RDS</strong><small>Información devuelta por Lambda</small></div><span class="service-status" id="dbStatus">Pendiente</span></div><div class="service-row"><span class="service-icon">⌁</span><div><strong>WebSockets</strong><small>Notificaciones de eventos en tiempo real desde AWS</small></div><span class="service-status pending">Pendiente</span></div><div class="info-note">Las métricas se consultan desde RDS mediante REST. WebSockets recibe notificaciones y activa la actualización de los indicadores.</div></section>
         </div>
         <section class="panel history-panel" aria-labelledby="historyTitle">
   <div class="panel-heading">
@@ -54,7 +55,13 @@
     Información consultada desde Amazon RDS.
   </p>
 </section>
-        <footer class="footnote">NEXUS TIC · Práctica 3.5 · Panel de monitoreo académico · Fuente: AWS API Gateway / Lambda / MySQL RDS</footer>
+                <footer class="nexus-footer" id="pie-de-pagina" aria-label="Créditos del proyecto">
+          <div class="nexus-footer-inner">
+            <div class="nexus-footer-brand"><span class="nexus-footer-monogram">N</span><div><strong>NEXUS TIC</strong><small>Práctica 3.5 · Centro de control</small></div></div>
+            <div class="nexus-footer-credit"><strong>Milton Juarez Austria</strong><span>Ingeniería en Tecnologías de la Información y Comunicaciones</span></div>
+            <div class="nexus-footer-meta"><strong>Tecnológico Nacional de México</strong><span>© 2026 · Proyecto académico demostrativo</span></div>
+          </div>
+        </footer>
       </main>
     </div>
   </div>
