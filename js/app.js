@@ -76,7 +76,30 @@ function renderTopics(payload) {
 
 function historyDate(value) {
   if (!value) return '—';
-  return String(value).replace('T', ' ').slice(0, 19);
+
+  // El API entrega las fechas almacenadas en UTC. Si no traen zona,
+  // interpretarlas como UTC, no como la zona horaria del navegador.
+  const raw = String(value).trim().replace(' ', 'T');
+  const withZone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw) ? raw : `${raw}Z`;
+  const date = new Date(withZone);
+
+  if (Number.isNaN(date.getTime())) {
+    return String(value).replace('T', ' ').slice(0, 19);
+  }
+
+  const parts = new Intl.DateTimeFormat('es-MX', {
+    timeZone: 'America/Mexico_City',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(date);
+
+  const field = (name) => parts.find(part => part.type === name)?.value ?? '00';
+  return `${field('year')}-${field('month')}-${field('day')} ${field('hour')}:${field('minute')}:${field('second')}`;
 }
 
 function renderHistory(payload) {
